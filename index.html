@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写真で神経衰弱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="comboCharacter" class="combo-character" aria-hidden="true" hidden>
+    <img src="assets/S__17891340.jpg" alt="">
+    <div class="combo-text">連続ペア！</div>
+  </div>
+  <section id="titleScreen" class="title-screen" aria-labelledby="titleScreenName">
+    <div class="title-card">
+      <p class="title-kicker">PHOTO MEMORY GAME</p>
+      <h2 id="titleScreenName" class="title-main">真剣衰弱</h2>
+      <p class="title-sub">ニキマツダ</p>
+      <div id="titleButtons" class="title-buttons">
+        <button id="startButton" type="button">ひとりで遊ぶ</button>
+        <button id="onlineButton" type="button">オンライン対戦</button>
+        <button id="copyLinkButton" type="button">ゲームのリンクをコピー</button>
+      </div>
+      <div id="onlineLobby" class="online-lobby" hidden>
+        <button id="hostButton" type="button">部屋を作る</button>
+        <div class="join-row">
+          <input id="roomCode" type="text" maxlength="12" placeholder="部屋コード" aria-label="部屋コード">
+          <button id="joinButton" type="button">参加する</button>
+        </div>
+        <div id="roomStatus" class="room-status" aria-live="polite"></div>
+        <button id="backButton" class="back-button" type="button">戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="game">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PHOTO MEMORY</p>
+        <h1>真剣衰弱</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="resetButton" class="reset" type="button" aria-label="ゲームをリセット">
+          <span aria-hidden="true">↻</span> もう一度
+        </button>
+        <button id="titleButton" class="title-back" type="button">タイトルへ</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="ゲーム設定">
+      <div class="difficulty" role="group" aria-label="難易度">
+        <button type="button" data-pairs="6">かんたん</button>
+        <button type="button" data-pairs="10" class="active">ふつう</button>
+        <button type="button" data-pairs="15">むずかしい</button>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div><span id="moveCount">0</span><small>手数</small></div>
+        <div><span id="pairCount">0 / 10</span><small>ペア</small></div>
+        <div><span id="timeCount">00:00</span><small>タイム</small></div>
+      </div>
+    </section>
+
+    <section id="board" class="board" aria-label="神経衰弱ボード"></section>
+    <section id="turnBanner" class="turn-banner" aria-live="polite" hidden></section>
+  </main>
+
+  <div id="completeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="completeTitle" hidden>
+    <div class="modal-card">
+      <div class="trophy" aria-hidden="true">★</div>
+      <p class="eyebrow">CLEAR!</p>
+      <h2 id="completeTitle">クリア！</h2>
+      <p id="completeText"></p>
+      <button id="playAgainButton" type="button">もう一度遊ぶ</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
